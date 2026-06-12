@@ -1,27 +1,25 @@
 import java.util.Scanner;
 
+// Abstract Class
+abstract class CurrencyConverter {
+    abstract double convert(double amount, String currency);
+}
 
-class ConverterEngine {
+// Child Class
+class ConverterEngine extends CurrencyConverter {
 
-    // Static exchange rate constants
-    public static final double USD_TO_INR = 83.0;
-    public static final double EUR_TO_INR = 90.0;
-    public static final double GBP_TO_INR = 105.0;
+    double convert(double amount, String currency) {
 
-    // Static method for conversion
-    public static double convert(double amount, String currencyType) {
-
-        if (currencyType.equalsIgnoreCase("USD")) {
-            return amount * USD_TO_INR;
-        } 
-        else if (currencyType.equalsIgnoreCase("EUR")) {
-            return amount * EUR_TO_INR;
-        } 
-        else if (currencyType.equalsIgnoreCase("GBP")) {
-            return amount * GBP_TO_INR;
-        } 
+        if (currency.equalsIgnoreCase("USD")) {
+            return amount * 83;
+        }
+        else if (currency.equalsIgnoreCase("EUR")) {
+            return amount * 90;
+        }
+        else if (currency.equalsIgnoreCase("GBP")) {
+            return amount * 105;
+        }
         else {
-            System.out.println("Invalid Currency Type!");
             return 0;
         }
     }
@@ -33,23 +31,20 @@ public class GlobalCurrencyConverter {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter Amount:- ");
+        System.out.print("Enter Amount: ");
+        double amount = sc.nextDouble();
 
-        double amount;
+        System.out.print("Enter Currency (USD/EUR/GBP): ");
+        String currency = sc.next();
 
-        amount = sc.nextDouble();
+        CurrencyConverter converter = new ConverterEngine();
 
-        System.out.println("Enter Currency (USD/EUR/GBP): ");
+        double result = converter.convert(amount, currency);
 
-        String currency;
-
-        currency = sc.next();
-
-        // Calling static method (no object created)
-        double result = ConverterEngine.convert(amount, currency);
-
-        // Display result
-        if (result != 0) {
+        if (result == 0) {
+            System.out.println("Invalid Currency!");
+        }
+        else {
             System.out.println("Converted Amount in INR: " + result);
         }
 
